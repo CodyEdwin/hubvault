@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HubVault</string>
+    <string name="tagline">Chunked, encrypted file storage on GitHub</string>
+    <string name="scaffold_status">Scaffold · protocol hubvault/1</string>
+</resources>

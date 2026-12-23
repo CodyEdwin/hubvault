@@ -1,0 +1,29 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// HubVault — GitHub-backed chunked file storage for Android.
+//
+// Build setup is derived from the local `reich-root-explorer` Android app
+// template (Gradle 8.13 wrapper, AGP 8.6.1, Java 17 source level, Groovy DSL,
+// low-memory gradle.properties for on-device/aarch64 builds).
+//
+// Two modules, deliberately separated so all storage/protocol logic is pure
+// JVM code and every Android dependency stays in :app:
+//   :core  pure Java 17 library — chunking, manifests, crypto, GitHub client,
+//          upload/download orchestration. No Android imports, no Kotlin.
+//   :app   Android application (Java only) — UI, SAF, SQLite, Keystore, FGS.
+rootProject.name = 'HubVault'
+include ':core'
+include ':app'

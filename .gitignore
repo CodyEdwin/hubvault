@@ -1,0 +1,22 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+*.log
+keystore.properties
+/app/keystore/
+/app/release/
+/docs/images/*.tmp
+
+# HubVault additions
+/core/build/
+/app/release/
+*.jks
+*.keystore

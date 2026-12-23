@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher foreground: a gold folder with a terminal prompt cut into it.
+  The 108x108 viewport follows Android's adaptive-icon safe zone; the folder
+  occupies the central ~60% so it survives every OEM mask.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Folder body -->
+    <path
+        android:fillColor="#E8B15C"
+        android:pathData="M30,38 L30,72 C30,77 34,81 39,81 L69,81 C74,81 78,77 78,72 L78,46 C78,41 74,37 69,37 L54,37 L47,30 L39,30 C34,30 30,34 30,38 Z" />
+
+    <!-- Terminal window -->
+    <path
+        android:fillColor="#0B0E13"
+        android:pathData="M38,47 L70,47 C71.7,47 73,48.3 73,50 L73,68 C73,69.7 71.7,71 70,71 L38,71 C36.3,71 35,69.7 35,68 L35,50 C35,48.3 36.3,47 38,47 Z" />
+
+    <!-- Prompt chevron -->
+    <path
+        android:fillColor="#E8B15C"
+        android:pathData="M41,53 L47,58 L41,63 L41,60.5 L44,58 L41,55.5 Z" />
+    <path
+        android:fillColor="#E8B15C"
+        android:pathData="M49,61.5 L58,61.5 L58,63 L49,63 Z" />
+
+    <!-- Small root node accent -->
+    <path
+        android:fillColor="#F5C978"
+        android:pathData="M72,72 m-4,0 a4,4 0,1 1,8 0 a4,4 0,1 1,-8 0" />
+</vector>

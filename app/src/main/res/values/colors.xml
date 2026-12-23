@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core surfaces -->
+    <color name="bg">#0B0E13</color>
+    <color name="surface">#10151D</color>
+    <color name="surface_elev">#151C26</color>
+    <color name="surface_high">#1B2430</color>
+    <color name="surface_hover">#202B39</color>
+    <color name="border">#25303F</color>
+    <color name="divider">#1B2430</color>
+
+    <!-- Text -->
+    <color name="text_primary">#EDF1F7</color>
+    <color name="text_secondary">#98A6B8</color>
+    <color name="text_tertiary">#6B7889</color>
+    <color name="text_disabled">#515D6D</color>
+
+    <!-- Brand / accent -->
+    <color name="accent">#E8B15C</color>
+    <color name="accent_bright">#F5C978</color>
+    <color name="accent_soft">#2B2213</color>
+    <color name="accent_soft_2">#3A2D17</color>
+    <color name="accent_ink">#241A09</color>
+
+    <!-- Semantic -->
+    <color name="green">#5AD18B</color>
+    <color name="green_soft">#12281C</color>
+    <color name="red">#F06D6D</color>
+    <color name="red_soft">#2B1518</color>
+    <color name="blue">#6EA8FE</color>
+    <color name="blue_soft">#14213A</color>
+    <color name="purple">#B39DFF</color>
+    <color name="teal">#58C9C2</color>
+    <color name="orange">#F0A35E</color>
+    <color name="yellow">#E7C664</color>
+
+    <!-- File type tints -->
+    <color name="tint_folder">#E8B15C</color>
+    <color name="tint_file">#9AA9BE</color>
+    <color name="tint_image">#7FC8A9</color>
+    <color name="tint_video">#C39BFF</color>
+    <color name="tint_audio">#6FB8F2</color>
+    <color name="tint_archive">#F0A35E</color>
+    <color name="tint_apk">#5AD18B</color>
+    <color name="tint_text">#A9B7C8</color>
+    <color name="tint_code">#E7C664</color>
+    <color name="tint_pdf">#F06D6D</color>
+    <color name="tint_link">#58C9C2</color>
+
+    <color name="ripple">#33FFFFFF</color>
+    <color name="ripple_gold">#40E8B15C</color>
+    <color name="scrim">#B3000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

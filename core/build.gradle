@@ -1,0 +1,28 @@
+// :core — pure Java 17 library (no Android imports, no Kotlin).
+// Everything here is unit-tested on the JVM; :app is a thin platform shell.
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    // org.json is provided by the Android runtime at app runtime; on the JVM
+    // (unit tests, E2E harness) the reference implementation is used.
+    compileOnly 'org.json:json:20240303'
+    testImplementation 'org.json:json:20240303'
+
+    // Pure-Java HTTP client (OkHttp 3.x has no Kotlin dependency), used only in
+    // the REST transport behind the GitHubClient interface.
+    implementation 'com.squareup.okhttp3:okhttp:3.14.9'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:deprecation', '-Xlint:unchecked']
+}

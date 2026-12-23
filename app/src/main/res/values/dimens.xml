@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="top_bar_height">60dp</dimen>
+    <dimen name="tabs_height">56dp</dimen>
+    <dimen name="nav_bar_height">42dp</dimen>
+    <dimen name="bottom_bar_height">58dp</dimen>
+    <dimen name="footer_height">22dp</dimen>
+    <dimen name="page_padding">14dp</dimen>
+    <dimen name="row_height">56dp</dimen>
+    <dimen name="tree_row_height">38dp</dimen>
+    <dimen name="icon_tile">38dp</dimen>
+    <dimen name="icon_small">20dp</dimen>
+    <dimen name="icon_medium">24dp</dimen>
+    <dimen name="tree_indent">15dp</dimen>
+    <dimen name="corner_small">8dp</dimen>
+    <dimen name="corner_medium">12dp</dimen>
+    <dimen name="corner_large">18dp</dimen>
+    <dimen name="text_title">17sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_small">11sp</dimen>
+    <dimen name="text_micro">10sp</dimen>
+</resources>

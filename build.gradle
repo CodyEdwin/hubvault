@@ -1,0 +1,32 @@
+// HubVault — root Gradle build (Groovy DSL only).
+// AGP 8.6.1 + Gradle 8.13 wrapper + Java 17 source level, same toolchain that
+// the local `reich-root-explorer` Android template is verified with.
+plugins {
+    id 'com.android.application' version '8.6.1' apply false
+}
+
+allprojects {
+    group = 'com.codyedwin.hubvault'
+    version = rootProject.file('VERSION').exists() ? rootProject.file('VERSION').text.trim() : '0.1.0'
+}
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+    tasks.withType(Test).configureEach {
+        testLogging {
+            events 'failed'
+            exceptionFormat 'full'
+        }
+        maxHeapSize = '384m'
+        // Forward optional real-GitHub E2E configuration without ever
+        // committing a token. Tests are skipped when these are absent.
+        ['HUBVAULT_E2E_TOKEN', 'HUBVAULT_E2E_REPO', 'HUBVAULT_E2E_BRANCH'].each { key ->
+            def value = System.getenv(key)
+            if (value != null) {
+                environment key, value
+            }
+        }
+    }
+}
