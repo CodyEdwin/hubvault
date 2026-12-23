@@ -3,4 +3,212 @@
     <string name="app_name">HubVault</string>
     <string name="tagline">Chunked, encrypted file storage on GitHub</string>
     <string name="scaffold_status">Scaffold · protocol hubvault/1</string>
+
+    <!-- Top bar / navigation -->
+    <string name="cd_back">Back</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_switch_vault">Switch or manage vault</string>
+    <string name="cd_sort">Sort files</string>
+    <string name="cd_add_vault">Add vault</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_transfers">Transfers</string>
+    <string name="nav_settings">Settings</string>
+    <string name="title_library">HubVault</string>
+    <string name="subtitle_library">Library</string>
+    <string name="title_transfers">Transfers</string>
+    <string name="subtitle_transfers">Queue &amp; history</string>
+    <string name="title_settings">Settings</string>
+    <string name="subtitle_settings">Storage, encryption &amp; cache</string>
+    <string name="title_item_detail">File details</string>
+    <string name="title_vault_new">Add vault</string>
+    <string name="title_vault_edit">Edit vault</string>
+    <string name="subtitle_vault">GitHub repository connection</string>
+
+    <!-- Library -->
+    <string name="library_vault_none">No vault configured</string>
+    <string name="library_vault_none_coords">Tap to add your GitHub repository</string>
+    <string name="library_search_hint">Search files</string>
+    <string name="library_empty_onboarding_title">Your GitHub, your vault</string>
+    <string name="library_empty_onboarding_body">Store files as encrypted, chunked Git objects in a private GitHub repository. Add a vault with a fine-grained or classic token that has repo access to begin.</string>
+    <string name="library_empty_onboarding_action">Add vault</string>
+    <string name="library_empty_onboarding_secondary">How it works</string>
+    <string name="library_empty_title">No files yet</string>
+    <string name="library_empty_body">Upload files from your device. HubVault splits them into chunks, optionally encrypts each chunk with AES-256-GCM and commits them atomically to your repository.</string>
+    <string name="library_empty_action">Upload files</string>
+    <string name="library_empty_secondary">Refresh</string>
+    <string name="library_error_title">Couldn\'t load library</string>
+    <string name="library_error_body">Check your connection, token and repository, then try again.</string>
+    <string name="library_retry">Retry</string>
+    <string name="library_how_it_works_title">How HubVault works</string>
+    <string name="library_how_it_works_body">HubVault stores one folder per file: &lt;prefix&gt;/files/&lt;uuid&gt;/manifest.json plus 6-digit chunk blobs. Uploads create Git blobs and publish all chunks with the manifest in a single atomic commit (tree → commit → ref). Encrypted files use AES-256-GCM with a key derived from your passphrase (PBKDF2-HMAC-SHA256, 210,000 iterations, per-file salt). Downloads verify every chunk and the whole-file SHA-256 before finishing.\n\nHonest limits: GitHub repositories have practical size and API rate limits, metadata (names and sizes) is not encrypted, a lost passphrase cannot be recovered, and private repositories are strongly recommended.</string>
+    <string name="library_switch_title">Switch vault</string>
+    <string name="library_switch_add">＋ Add new vault</string>
+    <string name="library_switch_edit">Edit current vault</string>
+    <string name="library_switch_cancel">Cancel</string>
+
+    <!-- Item detail -->
+    <string name="detail_badge_encrypted">Encrypted · AES-256-GCM</string>
+    <string name="detail_badge_plain">Not encrypted</string>
+    <string name="detail_section_details">DETAILS</string>
+    <string name="detail_download">Download</string>
+    <string name="detail_verify">Verify</string>
+    <string name="detail_copy_path">Copy path</string>
+    <string name="detail_delete">Delete file</string>
+    <string name="detail_note">Downloads stream chunks in order, verify each chunk and the whole-file SHA-256, and remove partial output on failure. Verify re-downloads without writing a file.</string>
+    <string name="detail_missing">This file is not in the offline cache. Go back and refresh the library.</string>
+    <string name="detail_download_queued">Download queued. Progress is shown below and in Transfers.</string>
+    <string name="detail_copy_done">Repository path copied</string>
+    <string name="detail_delete_title">Delete file?</string>
+    <string name="detail_delete_body">HubVault will commit the removal of the manifest and every chunk from the repository. This cannot be undone.</string>
+    <string name="detail_verify_title">File verified</string>
+    <string name="detail_verify_failed">Verification failed</string>
+    <string name="detail_delete_failed">Delete failed</string>
+    <string name="detail_deleting">Deleting from GitHub…</string>
+    <string name="detail_verifying">Verifying…</string>
+    <string name="detail_label_file_id">File ID</string>
+    <string name="detail_label_plain_size">Plaintext size</string>
+    <string name="detail_label_stored_size">Stored size</string>
+    <string name="detail_label_chunk_size">Chunk size</string>
+    <string name="detail_label_chunks">Chunks</string>
+    <string name="detail_label_sha256">SHA-256</string>
+    <string name="detail_label_created">Created</string>
+    <string name="detail_label_repo_path">Repo path</string>
+    <string name="detail_label_encryption">Encryption</string>
+    <string name="detail_encryption_plain">None — chunks are stored as plaintext Git blobs</string>
+    <string name="detail_encryption_fmt">AES-256-GCM · PBKDF2WithHmacSHA256 · 210,000 iterations · 16-byte salt · 8-byte nonce prefix · 128-bit tag</string>
+
+    <!-- Vault edit -->
+    <string name="vault_intro">Connect a GitHub repository. HubVault uses the Git Data API to store chunked files under your prefix. The token is encrypted with Android Keystore and never leaves your device except to api.github.com.</string>
+    <string name="vault_hint_label">Label (e.g. Personal vault)</string>
+    <string name="vault_hint_owner">Owner (GitHub user or organisation)</string>
+    <string name="vault_hint_repo">Repository name</string>
+    <string name="vault_hint_branch">Branch (default main)</string>
+    <string name="vault_hint_prefix">Storage prefix (default hubvault)</string>
+    <string name="vault_hint_token">Access token (ghp_… or github_pat_…)</string>
+    <string name="vault_token_help">Needs the classic \"repo\" scope or fine-grained Contents + Git refs read/write access. Stored encrypted with an Android Keystore key. Never logged or uploaded anywhere except GitHub.</string>
+    <string name="vault_test">Test connection</string>
+    <string name="vault_create_repo">Create private repo</string>
+    <string name="vault_save">Save vault</string>
+    <string name="vault_clear_token">Clear saved token</string>
+    <string name="vault_delete">Delete vault</string>
+    <string name="vault_testing">Testing connection…</string>
+    <string name="vault_validating">Validating token and repository…</string>
+    <string name="vault_connected">Connected to %1$s · push access OK · default branch %2$s</string>
+    <string name="vault_creating_repo">Creating private repository…</string>
+    <string name="vault_repo_created">Created private repository %1$s</string>
+    <string name="vault_saved">Vault saved</string>
+    <string name="vault_token_cleared">Saved token removed. Paste a new token to sync.</string>
+    <string name="vault_clear_token_title">Clear saved token?</string>
+    <string name="vault_clear_token_body">The vault stays configured, but sync, upload, download and verify will stop working until you paste a new token.</string>
+    <string name="vault_delete_title">Delete vault?</string>
+    <string name="vault_delete_body">This removes the vault, its saved token, cached library and transfer history from this device. Files already in your GitHub repository are not touched.</string>
+
+    <!-- Transfers -->
+    <string name="transfers_clear_completed">Clear completed</string>
+    <string name="transfers_empty_title">No transfers yet</string>
+    <string name="transfers_empty_body">Uploads and downloads appear here with live progress, pause/resume controls and history. Transfers survive leaving the app and recover after process death.</string>
+    <string name="transfers_uploading">Uploading</string>
+    <string name="transfers_downloading">Downloading</string>
+    <string name="transfers_pause">Pause</string>
+    <string name="transfers_resume">Resume</string>
+    <string name="transfers_retry">Retry</string>
+    <string name="transfers_cancel">Cancel</string>
+    <string name="transfers_remove">Remove</string>
+    <string name="transfers_status_queued">Queued</string>
+    <string name="transfers_status_running">Running</string>
+    <string name="transfers_status_paused">Paused</string>
+    <string name="transfers_status_failed">Failed</string>
+    <string name="transfers_status_completed">Completed</string>
+    <string name="transfers_status_interrupted">Interrupted</string>
+    <string name="transfers_passphrase_title">Passphrase required</string>
+    <string name="transfers_passphrase_message">Enter the passphrase to resume this encrypted transfer. It is kept in memory only unless you choose to remember it.</string>
+    <string name="transfers_clear_completed_title">Clear completed transfers?</string>
+    <string name="transfers_clear_completed_body">Completed rows are removed from the on-device history. Files in GitHub and downloaded files are not affected.</string>
+
+    <!-- Settings -->
+    <string name="settings_section_transfers">TRANSFERS &amp; STORAGE</string>
+    <string name="settings_section_passphrase">PASSPHRASE</string>
+    <string name="settings_section_vaults">VAULTS &amp; TOKENS</string>
+    <string name="settings_section_about">ABOUT</string>
+    <string name="settings_chunk_title">Default chunk size</string>
+    <string name="settings_chunk_sub">Used for new uploads (256 KiB – 4 MiB); 4 MiB is recommended for large music libraries (fewer blobs and API calls)</string>
+    <string name="settings_chunk_dialog">Default chunk size</string>
+    <string name="settings_encrypt_title">Encrypt uploads by default</string>
+    <string name="settings_encrypt_sub">AES-256-GCM per chunk when a passphrase is set</string>
+    <string name="settings_remember_title">Remembered passphrase</string>
+    <string name="settings_remember_set">Set remembered passphrase</string>
+    <string name="settings_remember_clear">Clear remembered passphrase</string>
+    <string name="settings_remember_not_set">Not set</string>
+    <string name="settings_remember_set_value">Saved in Android Keystore</string>
+    <string name="settings_remember_sub">Optional convenience so default encryption and resumed transfers can use a Keystore-wrapped passphrase</string>
+    <string name="settings_set_pass_title">Remembered passphrase</string>
+    <string name="settings_set_pass_message">The passphrase is encrypted with an Android Keystore key and stays on this device. It is never uploaded. You can clear it at any time.</string>
+    <string name="settings_remember_saved">Passphrase remembered</string>
+    <string name="settings_remember_failed">Could not store the passphrase in Android Keystore</string>
+    <string name="settings_remember_cleared">Remembered passphrase cleared</string>
+    <string name="settings_passphrase_note">Passphrases are never uploaded. A wrong passphrase fails GCM authentication; there is no recovery if you forget it.</string>
+    <string name="settings_tokens_title">Access tokens</string>
+    <string name="settings_tokens_value">%1$d saved · encrypted with Android Keystore</string>
+    <string name="settings_tokens_sub">Stored per vault; tap to manage vaults or clear the active token</string>
+    <string name="settings_tokens_dialog">Access tokens</string>
+    <string name="settings_tokens_manage">Manage vaults (Library)</string>
+    <string name="settings_tokens_clear_active">Clear active vault token</string>
+    <string name="settings_tokens_clear_title">Clear active vault token?</string>
+    <string name="settings_tokens_clear_body">Sync, upload, download and verify will stop working for this vault until a new token is saved.</string>
+    <string name="settings_tokens_cleared">Saved token cleared</string>
+    <string name="settings_cache_refresh_title">Refresh library cache</string>
+    <string name="settings_cache_refresh_sub">Re-fetch the active vault from GitHub now</string>
+    <string name="settings_cache_refreshing">Refreshing library…</string>
+    <string name="settings_cache_refreshed">Library refreshed · %1$d files</string>
+    <string name="settings_cache_clear_title">Clear offline cache</string>
+    <string name="settings_cache_clear_sub">Remove cached library rows for the active vault on this device</string>
+    <string name="settings_cache_clear_confirm_title">Clear offline cache?</string>
+    <string name="settings_cache_clear_confirm_body">Cached library rows for the active vault are removed. Nothing in GitHub is changed; the next refresh needs a network connection.</string>
+    <string name="settings_cache_cleared">Offline cache cleared</string>
+    <string name="settings_about_value">Version %1$s · protocol hubvault/1</string>
+    <string name="settings_about_sub">Chunked, encrypted file storage on GitHub · MIT license · CodyEdwin/hubvault\n\nMusic library guidance: keep each repository at or under ~1 GiB (soft limit), delete unused files, and expect GitHub API rate limits (5,000 requests/hour) — the queue resumes after rate-limit waits.</string>
+    <string name="settings_no_vault">Add a vault first</string>
+    <string name="settings_no_token">This vault has no saved token. Edit the vault to add one.</string>
+
+    <!-- Upload dialog -->
+    <string name="upload_title">Upload options</string>
+    <string name="upload_summary_one">%1$s · %2$s</string>
+    <string name="upload_summary_many">%1$d files · %2$s total</string>
+    <string name="upload_chunk_label">CHUNK SIZE</string>
+    <string name="upload_encrypt">Encrypt with a passphrase</string>
+    <string name="upload_encrypt_note">AES-256-GCM per chunk. Key = PBKDF2-HMAC-SHA256(passphrase, per-file salt, 210,000 iterations). The passphrase is never uploaded; if you lose it the file cannot be recovered.</string>
+    <string name="upload_pass_hint">Passphrase (required when encrypting)</string>
+    <string name="upload_remember">Remember passphrase in Android Keystore</string>
+    <string name="upload_error_pass">Enter a passphrase or turn off encryption.</string>
+    <string name="upload_error_size">Could not determine the size of a selected file.</string>
+    <string name="upload_cancel">Cancel</string>
+    <string name="upload_start">Upload</string>
+    <string name="upload_queued">Queued %1$d upload(s). Open Transfers to watch progress.</string>
+
+    <!-- Passphrase dialog -->
+    <string name="pass_title">Passphrase</string>
+    <string name="pass_hint">Passphrase</string>
+    <string name="pass_remember">Remember passphrase in Android Keystore</string>
+    <string name="pass_error">Enter a passphrase.</string>
+    <string name="pass_ok">Continue</string>
+    <string name="pass_cancel">Cancel</string>
+    <string name="pass_message_decrypt">This file is encrypted. Enter its passphrase to decrypt and authenticate each chunk.</string>
+
+    <!-- Download success dialog -->
+    <string name="success_title">Download complete</string>
+    <string name="success_detail">Every chunk and the whole-file SHA-256 were verified.</string>
+    <string name="success_open">Open</string>
+    <string name="success_share">Share</string>
+    <string name="success_done">Done</string>
+    <string name="success_no_app">No app can open this file type</string>
+
+    <!-- Common -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_yes">Yes</string>
+    <string name="common_error">Something went wrong</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_transfers">File transfers</string>
 </resources>

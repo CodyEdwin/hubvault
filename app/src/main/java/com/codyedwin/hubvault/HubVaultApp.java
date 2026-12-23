@@ -1,15 +1,23 @@
 package com.codyedwin.hubvault;
 
 import android.app.Application;
+import android.content.Context;
 
-/**
- * Application entry point. The scaffold is intentionally empty; the service
- * locator (settings store, vault database, transfer coordinator) is wired up
- * by the build phase.
- */
-public class HubVaultApp extends Application {
+/** Application entry point exposing the single {@link AppGraph}. */
+public final class HubVaultApp extends Application {
+    private AppGraph graph;
+
     @Override
     public void onCreate() {
         super.onCreate();
+        graph = new AppGraph(this);
+    }
+
+    public AppGraph graph() {
+        return graph;
+    }
+
+    public static AppGraph graphFrom(Context context) {
+        return ((HubVaultApp) context.getApplicationContext()).graph();
     }
 }

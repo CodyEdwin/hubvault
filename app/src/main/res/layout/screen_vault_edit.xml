@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/page_padding"
+        android:paddingTop="12dp"
+        android:paddingRight="@dimen/page_padding"
+        android:paddingBottom="24dp">
+
+        <TextView
+            style="@style/Text.Reich.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/vault_intro" />
+
+        <EditText
+            android:id="@+id/input_label"
+            style="@style/Widget.Reich.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/vault_hint_label"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences" />
+
+        <EditText
+            android:id="@+id/input_owner"
+            style="@style/Widget.Reich.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:hint="@string/vault_hint_owner"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions" />
+
+        <EditText
+            android:id="@+id/input_repo"
+            style="@style/Widget.Reich.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:hint="@string/vault_hint_repo"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/input_branch"
+                style="@style/Widget.Reich.Input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="4dp"
+                android:layout_weight="1"
+                android:hint="@string/vault_hint_branch"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions" />
+
+            <EditText
+                android:id="@+id/input_prefix"
+                style="@style/Widget.Reich.Input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:layout_weight="1"
+                android:hint="@string/vault_hint_prefix"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/input_token"
+            style="@style/Widget.Reich.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:hint="@string/vault_hint_token"
+            android:importantForAutofill="no"
+            android:inputType="textPassword" />
+
+        <TextView
+            style="@style/Text.Reich.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/vault_token_help"
+            android:textColor="@color/text_tertiary" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_test"
+                style="@style/Widget.Reich.SecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="4dp"
+                android:layout_weight="1"
+                android:text="@string/vault_test" />
+
+            <Button
+                android:id="@+id/btn_create_repo"
+                style="@style/Widget.Reich.SecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:layout_weight="1"
+                android:text="@string/vault_create_repo" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/vault_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btn_save"
+            style="@style/Widget.Reich.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/vault_save" />
+
+        <Button
+            android:id="@+id/btn_clear_token"
+            style="@style/Widget.Reich.SecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/vault_clear_token"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btn_delete_vault"
+            style="@style/Widget.Reich.SecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/vault_delete"
+            android:textColor="@color/red"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
