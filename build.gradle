@@ -18,6 +18,7 @@ subprojects {
         testLogging {
             events 'failed'
             exceptionFormat 'full'
+            showStandardStreams = true
         }
         maxHeapSize = '384m'
         // Forward optional real-GitHub E2E configuration without ever
